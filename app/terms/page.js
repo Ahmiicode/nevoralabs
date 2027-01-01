@@ -19,7 +19,7 @@ export default function TermsPage() {
     },
     {
       title: "4. Post-Launch Maintenance",
-      desc: "Every completed architecture delivery includes 30 days of complimentary engineering warranty covering bug remediation, edge performance tuning, and operational uptime validation."
+      desc: "Post-launch support is defined in the project proposal or agreement, including the period and type of assistance included."
     }
   ];
 

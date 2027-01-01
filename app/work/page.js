@@ -3,7 +3,7 @@ import ReviewsAndCTA from "@/components/ReviewsAndCTA";
 
 export const metadata = {
   title: "Work & Case Studies | NevoraLabs",
-  description: "Explore our recent full-stack applications, custom web architectures, and client projects.",
+  description: "Explore Nevora Labs website and automation projects, including clearly marked portfolio demos.",
 };
 
 export default function WorkPage() {
@@ -30,7 +30,7 @@ export default function WorkPage() {
 
     {/* Section Subtitle */}
     <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#052659]/80 dark:text-[#7DA0CA] font-normal leading-relaxed">
-      A curated index of high-throughput web applications, headless commerce systems, and automated cloud backends deployed globally.
+      A curated selection of website and automation projects. Demo projects are clearly identified and no unverified results are presented.
     </p>
   </div>
 </section>

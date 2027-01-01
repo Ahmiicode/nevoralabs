@@ -90,7 +90,7 @@ export default function NevoraHero() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#052659] dark:bg-[#C1E8FF]"></span>
             </span>
             <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-[#052659] dark:text-[#C1E8FF] uppercase">
-              Web Engineering & Autonomous Pipelines
+              Business Websites & AI Automation
             </span>
           </motion.div>
 
@@ -101,10 +101,10 @@ export default function NevoraHero() {
             transition={{ duration: 0.6 }}
             className="text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[4.6rem] xl:text-[5rem] font-serif text-[#021024] dark:text-[#C1E8FF] leading-[1.08] tracking-tight"
           >
-            <span>Systems that work</span>
+            <span>Websites that win trust.</span>
             <br />
             <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-[#052659] via-[#5483B3] to-[#021024] dark:from-[#7DA0CA] dark:via-[#5483B3] dark:to-[#C1E8FF]">
-              while you sleep.
+              Automation that works.
             </span>
           </motion.h1>
 
@@ -115,7 +115,7 @@ export default function NevoraHero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 sm:mt-8 text-base sm:text-lg text-[#052659]/80 dark:text-[#7DA0CA] max-w-xl font-normal leading-relaxed"
           >
-            Nevoralabs designs bespoke full-stack web platforms and autonomous n8n workflows that eliminate operational friction and scale client conversions.
+            Nevora Labs builds professional business websites and practical automation systems that help companies win enquiries and save time.
           </motion.p>
 
           {/* Action CTAs */}

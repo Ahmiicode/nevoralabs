@@ -39,13 +39,15 @@ export default function Footer() {
 
   const navigation = {
     services: [
-      { name: "Next.js & MERN Core", href: "/services" },
-      { name: "AI & Autonomous Pipelines", href: "/services" },
-      { name: "Cloud & Distributed Systems", href: "/services" },
-      { name: "API Architecture", href: "/services" },
+      { name: "Business Website Design", href: "/services/web-design-development" },
+      { name: "Ecommerce Development", href: "/services/ecommerce-development" },
+      { name: "AI Business Automation", href: "/services/ai-business-automation" },
+      { name: "Workflow Automation", href: "/services/workflow-automation" },
     ],
     company: [
-      { name: "Case Studies", href: "/work" },
+      { name: "Portfolio", href: "/portfolio" },
+      { name: "Industries", href: "/industries" },
+      { name: "Blog", href: "/blog" },
       { name: "Our Process", href: "/#process" },
       { name: "Start a Project", href: "/contact" },
       { name: "Engineering Terms", href: "/terms" },
@@ -87,7 +89,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#052659] dark:text-[#C1E8FF] px-3.5 py-1.5 rounded-full bg-[#5483B3]/10 dark:bg-[#5483B3]/20 hover:bg-[#5483B3]/20 transition-colors mt-2"
             >
               <Mail className="w-3.5 h-3.5 text-[#5483B3] dark:text-[#7DA0CA]" />
-              <span>Info@nevoralabs.com</span>
+              <span>info@nevoraalabs.com</span>
               <ArrowUpRight className="w-3 h-3 text-[#5483B3] dark:text-[#7DA0CA]" />
             </a>
           </div>

@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import HeroSlider from "../components/HeroSlider";
 
 
@@ -15,7 +14,6 @@ import TransformationSection from "@/components/TransformationSection";
 export default function Home() {
   return (
     <main className="">
-      <Navbar/>
       <HeroSlider />
        <ServicesCarousel/>
       

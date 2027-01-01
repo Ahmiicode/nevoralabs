@@ -15,7 +15,7 @@ const values = [
   {
     icon: Zap,
     title: 'Zero-Bloat Performance',
-    description: 'Built on Next.js App Router, edge caching, and clean codebases that guarantee sub-second load times and 99+ Core Web Vitals.',
+    description: 'Built with a practical focus on responsive layouts, accessibility, maintainability and dependable performance.',
   },
   {
     icon: ShieldCheck,
@@ -58,7 +58,7 @@ export default function AboutPage() {
           transition={{ delay: 0.2 }}
           className="mt-6 text-sm sm:text-base text-[#052659]/80 dark:text-[#7DA0CA] max-w-2xl mx-auto leading-relaxed"
         >
-          Nevora Labs is a digital architecture and AI automation agency. We partner with ambitious founders and global brands to build scalable web applications, high-converting interfaces, and autonomous workflows.
+          Nevora Labs is a digital agency for businesses that need clear websites, ecommerce experiences and practical automation. We help owners turn operational problems into useful, maintainable digital solutions.
         </motion.p>
       </section>
 

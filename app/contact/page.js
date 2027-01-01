@@ -17,24 +17,24 @@ import Link from 'next/link';
 import ReviewsAndCTA from '@/components/ReviewsAndCTA';
 
 const services = [
-  "Next.js & MERN",
-  "n8n & AI Automation",
-  "Full-Stack Web",
-  "APIs & Systems"
+  "Business Website",
+  "Ecommerce",
+  "AI Automation",
+  "Custom System"
 ];
 
 const budgets = [
-  "$1k+",
-  "$1k - $3k",
-  "$3k - $7k",
-  "$7k - $15k",
-  "$15k+"
+  "Not sure yet",
+  "Small project",
+  "Medium project",
+  "Large project",
+  "Enterprise system"
 ];
 
 const faqs = [
   {
     q: "What is your typical project kickoff and delivery timeline?",
-    a: "Within 48 to 72 hours of finalizing technical specifications, we deploy an interactive Next.js staging prototype and database schema for your review. Complete production delivery typically ranges from 2 to 4 weeks depending on architectural scope."
+    a: "After reviewing the requirements, we agree a project plan and schedule. Timing depends on scope, integrations and content readiness."
   },
   {
     q: "Do we retain 100% intellectual property and code ownership?",
@@ -54,7 +54,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [selectedService, setSelectedService] = useState(services[0]);
-  const [selectedBudget, setSelectedBudget] = useState(budgets[0]); // Default minimum $1k+
+  const [selectedBudget, setSelectedBudget] = useState(budgets[0]);
   const [activeFaq, setActiveFaq] = useState(null);
 
   const [formData, setFormData] = useState({
@@ -157,7 +157,7 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-[#052659]/80 dark:text-[#7DA0CA] text-base sm:text-lg font-normal max-w-xl leading-relaxed">
-            Fill out your project specifications below. Our technical lead reviews all submissions and replies within 24 hours with an actionable roadmap.
+            Share your project requirements below. The Nevora Labs team will review the information and reply with relevant next steps.
           </p>
         </motion.div>
 
@@ -229,15 +229,15 @@ export default function ContactPage() {
 
             <div className="p-4 rounded-2xl bg-[#5483B3]/10 dark:bg-[#021024]/60 border border-[#5483B3]/20 mt-1">
               <span className="text-[11px] font-mono text-[#052659] dark:text-[#C1E8FF] font-semibold block mb-0.5">
-                ⚡ 24h Guarantee
+                Direct project enquiry
               </span>
               <span className="text-xs text-[#052659]/75 dark:text-[#7DA0CA] leading-relaxed block">
-                Direct access to architecture review without intermediate sales reps.
+                Your request goes directly to the Nevora Labs team.
               </span>
             </div>
           </motion.div>
 
-          {/* Right: Form with Default Minimum $1k+ Budget */}
+          {/* Right: Project form */}
           <motion.div 
             initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
@@ -266,7 +266,7 @@ export default function ContactPage() {
                     Message Dispatched
                   </h3>
                   <p className="text-[#052659]/80 dark:text-[#7DA0CA] text-sm max-w-sm mb-6 font-normal leading-relaxed">
-                    Thank you, <span className="font-semibold text-[#021024] dark:text-[#C1E8FF]">{formData.name || 'there'}</span>. Your requirements have reached our engineering desk. We will respond within 24 hours.
+                    Thank you, <span className="font-semibold text-[#021024] dark:text-[#C1E8FF]">{formData.name || 'there'}</span>. Your requirements have been submitted for review.
                   </p>
                   <button 
                     onClick={() => {
@@ -316,10 +316,10 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* Budget Selection (Default minimum $1k+) */}
+                  {/* Project size selection */}
                   <div>
                     <label className="text-[11px] font-mono font-semibold text-[#5483B3] dark:text-[#7DA0CA] uppercase tracking-wider block mb-2">
-                      2. Target Budget (Minimum $1k+) *
+                      2. Project Size *
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {budgets.map((item) => (

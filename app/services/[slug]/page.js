@@ -1,15 +1,30 @@
-'use client';
-
-import React, { use } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, Sparkles, ArrowUpRight, Clock, Tag } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { servicesData } from '@/data/servicesData';
 
-export default function ServiceDetailPage({ params }) {
-  const resolvedParams = typeof params?.then === 'function' ? use(params) : params;
-  const slug = resolvedParams?.slug;
+export function generateStaticParams() {
+  return servicesData.map((service) => ({ slug: service.slug }));
+}
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const service = servicesData.find((item) => item.slug === slug);
+  if (!service) return {};
+  return {
+    title: service.title,
+    description: service.shortDesc,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: service.title,
+      description: service.shortDesc,
+      url: `/services/${service.slug}`,
+      type: 'website',
+    },
+  };
+}
+
+export default async function ServiceDetailPage({ params }) {
+  const { slug } = await params;
   const service = servicesData.find((s) => s.slug === slug);
 
   if (!service) {
@@ -31,39 +46,21 @@ export default function ServiceDetailPage({ params }) {
   return (
     <div className="min-h-screen pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       {/* Back Button */}
-      <motion.div
-        initial={{ opacity: 0, x: -12 }}
-        animate={{ opacity: 1, x: 0 }}
-        className="mb-8"
-      >
+      <div className="mb-8">
         <Link
           href="/services"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 dark:bg-[#052659]/30 border border-[#5483B3]/30 text-xs sm:text-sm font-medium text-[#021024] dark:text-[#C1E8FF] hover:border-[#C1E8FF]/60 transition-all"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Services
         </Link>
-      </motion.div>
+      </div>
 
       {/* Main Service Wrapper */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative rounded-3xl p-6 sm:p-10 bg-white/60 dark:bg-[#052659]/20 border border-[#5483B3]/25 backdrop-blur-2xl overflow-hidden shadow-xl"
-      >
+      <div className="relative rounded-3xl p-6 sm:p-10 bg-white/60 dark:bg-[#052659]/20 border border-[#5483B3]/25 backdrop-blur-2xl overflow-hidden shadow-xl">
         {/* Header Category & Badges */}
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5483B3]/15 border border-[#5483B3]/30 text-xs font-semibold text-[#5483B3] dark:text-[#C1E8FF]">
-            <Sparkles className="w-3.5 h-3.5" />
             {service.category}
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-medium text-emerald-600 dark:text-emerald-300">
-            <Clock className="w-3.5 h-3.5" />
-            {service.timeline}
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#021024]/10 dark:bg-[#021024]/60 border border-[#5483B3]/30 text-xs font-semibold text-[#021024] dark:text-[#C1E8FF]">
-            <Tag className="w-3.5 h-3.5 text-[#5483B3]" />
-            {service.pricing}
           </span>
         </div>
 
@@ -76,13 +73,15 @@ export default function ServiceDetailPage({ params }) {
         </p>
 
         {/* Full Overview Description */}
-        <div className="mt-8 pt-8 border-t border-[#5483B3]/20">
-          <h2 className="text-lg font-bold text-[#021024] dark:text-white mb-3">
-            Service Overview & Architecture
-          </h2>
-          <p className="text-sm sm:text-base text-[#052659]/85 dark:text-[#C1E8FF]/80 leading-relaxed">
-            {service.fullDesc || service.shortDesc}
-          </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 pt-8 border-t border-[#5483B3]/20">
+          <section>
+            <h2 className="text-lg font-bold text-[#021024] dark:text-white mb-3">The business problem</h2>
+            <p className="text-sm sm:text-base leading-relaxed">{service.problem}</p>
+          </section>
+          <section>
+            <h2 className="text-lg font-bold text-[#021024] dark:text-white mb-3">How we solve it</h2>
+            <p className="text-sm sm:text-base leading-relaxed">{service.solution}</p>
+          </section>
         </div>
 
         {/* Deliverables List */}
@@ -124,6 +123,42 @@ export default function ServiceDetailPage({ params }) {
           </div>
         )}
 
+        {service.benefits && (
+          <div className="mt-8">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#5483B3] dark:text-[#7DA0CA] mb-4">Business benefits</h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {service.benefits.map((item) => (
+                <li key={item} className="rounded-xl border border-[#5483B3]/20 px-4 py-3 text-sm">{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {service.process && (
+          <div className="mt-8">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#5483B3] dark:text-[#7DA0CA] mb-4">Our process</h2>
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {service.process.map((item, index) => (
+                <li key={item} className="rounded-xl bg-[#5483B3]/10 px-4 py-3 text-sm"><span className="mr-2 font-mono text-[#5483B3]">{index + 1}</span>{item}</li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {service.faqs && (
+          <section className="mt-10 border-t border-[#5483B3]/20 pt-8">
+            <h2 className="text-xl font-bold">Frequently asked questions</h2>
+            <div className="mt-5 space-y-5">
+              {service.faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="font-semibold">{faq.q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed opacity-80">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Bottom CTA */}
         <div className="mt-10 pt-6 border-t border-[#5483B3]/20 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-[#052659]/80 dark:text-[#C1E8FF]/70">
@@ -137,7 +172,7 @@ export default function ServiceDetailPage({ params }) {
             Book This Service <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
